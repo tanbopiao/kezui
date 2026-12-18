@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kezui"
+version = "0.1.0"
+description = "课最 kezui — 单文件纯标准库验收循环算子（验收标准/用例判定/档位报告/sha256信任回执）"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "tanbopiao" }]
+keywords = ["acceptance-testing", "acceptance-criteria", "quality-gate", "mcp", "lightweight-replication"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/tanbopiao/kezui"
+
+[project.scripts]
+kezui = "kezui:main"
+
+[tool.setuptools]
+py-modules = ["kezui"]
