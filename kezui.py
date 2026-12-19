@@ -274,7 +274,9 @@ def cmd_record(path: str, case_id: str, verdict: str, note: str = "") -> str:
             verdict = verdict + "；" + note
         else:
             verdict = verdict + ":" + note
-    data.setdefault("verdicts", {})[case_id] = verdict
+    if not isinstance(data.get("verdicts"), dict):
+        data["verdicts"] = {}
+    data["verdicts"][case_id] = verdict
     _save(path, data)
     return "record: %s=%s（档位 %s）" % (case_id, verdict, _grade(data))
 
@@ -285,7 +287,9 @@ def cmd_run(path: str, results_path: str) -> str:
         results = json.load(f)
     if not isinstance(results, dict):
         raise KezuiError("结果文件须为 JSON 对象: {case_id: pass|fail[:原因]}")
-    verdicts = data.setdefault("verdicts", {})
+    if not isinstance(data.get("verdicts"), dict):
+        data["verdicts"] = {}
+    verdicts = data["verdicts"]
     applied = 0
     for cid, val in results.items():
         if cid not in data["_case_ids"]:

@@ -64,6 +64,8 @@ expect_error("bad_key", lambda: kezui.parse("带 空格键!: v"))
 
 # ---------- 生命周期 ----------
 td = tempfile.mkdtemp()
+REPO = os.path.dirname(os.path.abspath(__file__))
+KEZUI = os.path.join(REPO, "kezui.py")
 os.chdir(td)
 spec = os.path.join(td, "kezui.yaml")
 msg = kezui.cmd_init(spec, "演示目标")
@@ -147,15 +149,14 @@ check("mcp.tool_error", by_id[8]["result"].get("isError") is True)
 check("mcp.parse_error", any(r.get("id") is None and r.get("error", {}).get("code") == -32700 for r in resp))
 
 # ---------- CLI 冒烟 ----------
-shutil.copy(spec, os.path.join(td, "kezui.yaml"))
 env = dict(os.environ)
-p = subprocess.run([PY, os.path.abspath("kezui.py")], capture_output=True, text=True, env=env, cwd=os.path.dirname(os.path.abspath(__file__)))
+p = subprocess.run([PY, KEZUI], capture_output=True, text=True, env=env, cwd=os.path.dirname(os.path.abspath(__file__)))
 check("cli.noargs_rc2", p.returncode == 2)
-p = subprocess.run([PY, os.path.abspath("kezui.py"), "report"], capture_output=True, text=True, env=env, cwd=td)
+p = subprocess.run([PY, KEZUI, "report"], capture_output=True, text=True, env=env, cwd=td)
 check("cli.report_rc0", p.returncode == 0 and '"grade"' in p.stdout)
-p = subprocess.run([PY, os.path.abspath("kezui.py"), "record", "T9", "pass"], capture_output=True, text=True, env=env, cwd=td)
+p = subprocess.run([PY, KEZUI, "record", "T9", "pass"], capture_output=True, text=True, env=env, cwd=td)
 check("cli.err_rc1", p.returncode == 1 and "error:" in p.stderr)
-p = subprocess.run([PY, os.path.abspath("kezui.py"), "trust"], capture_output=True, text=True, env=env, cwd=td)
+p = subprocess.run([PY, KEZUI, "trust"], capture_output=True, text=True, env=env, cwd=td)
 check("cli.trust_rc0", p.returncode == 0 and "spec_sha256" in p.stdout)
 
 shutil.rmtree(td, ignore_errors=True)
