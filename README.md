@@ -15,6 +15,15 @@ pip install kezui          # PyPI 上架归错峰班排队
 python kezui.py --help
 ```
 
+## Agent 一键接入
+
+```bash
+pip install kezui          # 或直接 python kezui.py
+```
+
+- 自装手册：[docs/agent-setup.md](docs/agent-setup.md)
+- 技能卡：[SKILL.md](SKILL.md)
+
 ## 三步上手
 
 ```bash

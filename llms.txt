@@ -1,0 +1,13 @@
+# kezui
+
+> 课最 kezui 轻量化复刻 multiplex-ai/muggle-ai-works（Apache-2.0）的验收循环支柱；判定由人或外部工具给出，kezui 负责记账、聚合与回执。
+
+## 产品
+
+- kezui: 验收循环算子：目标→验收标准→用例→逐项判定→报告→信任回执，纯标准库单文件。
+
+## 文档
+
+- [README](README.md): 完整介绍与用法
+- [Agent 自装手册](docs/agent-setup.md): 环境确认 → 安装 → 验证 → MCP 接入 → 自检 → 常见问题
+- [证据包](docs/EVIDENCE.md): 声称即对账表与一键复现
